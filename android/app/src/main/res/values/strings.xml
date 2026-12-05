@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zunder Widget</string>
+    <string name="widget_name">Zunder Aufgaben</string>
+    <string name="widget_desc">Mein Tag, fällige und zugewiesene Aufgaben direkt auf dem Startbildschirm</string>
+</resources>
