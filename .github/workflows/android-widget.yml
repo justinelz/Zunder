@@ -33,8 +33,12 @@ jobs:
         with:
           name: zunder-widget-apk
           path: zunder-widget.apk
-      - name: An Release anhängen
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Als Release „widget“ veröffentlichen (fester Download-Link)
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: widget
+          name: Zunder Widget
+          body: APK aufs Handy laden und installieren. Danach in Zunder → Einstellungen → Widget & Integrationen → „Android-Widget verbinden“.
           files: zunder-widget.apk
+          make_latest: true
