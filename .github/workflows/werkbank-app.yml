@@ -1,0 +1,41 @@
+# Baut die Werkbank-App (Windows-Exe) automatisch auf GitHub – kein PC nötig.
+# Ergebnis: fester Download-Link im Release „werkbank“ (ZunderWerkbank.exe),
+# außerdem Actions → letzter Lauf → Artifacts → "zunder-werkbank-exe".
+name: Werkbank-App (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['werkbank-app/**', '.github/workflows/werkbank-app.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Exe bauen
+        run: dotnet publish werkbank-app/ZunderWerkbank.csproj -c Release -o out
+      - name: Umbenennen
+        shell: pwsh
+        run: Copy-Item out/ZunderWerkbank.exe ZunderWerkbank.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zunder-werkbank-exe
+          path: ZunderWerkbank.exe
+      - name: Als Release „werkbank“ veröffentlichen (fester Download-Link)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: werkbank
+          name: Zunder Werkbank (Windows)
+          body: |
+            ZunderWerkbank.exe auf den Werkbank-PC laden (z. B. nach C:\Zunder) und doppelklicken.
+            Beim ersten Start den Werkbank-Link aus Zunder einfügen und den Pfad zu RDNet wählen.
+            Einstellungen später: oben links 5× tippen oder Strg+Alt+W.
+          files: ZunderWerkbank.exe
+          make_latest: false
